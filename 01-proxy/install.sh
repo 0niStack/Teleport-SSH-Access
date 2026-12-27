@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 source .env
 
 if ! command -v teleport >/dev/null; then
-  curl -fsSL https://goteleport.com/static/install.sh | sudo bash -s "${TELEPORT_VERSION}"
+  curl -fsSL https://cdn.teleport.dev/install.sh | sudo bash -s "${TELEPORT_VERSION#v}" oss
 fi
 
 if [[ -n "${ACME_EMAIL:-}" ]]; then
